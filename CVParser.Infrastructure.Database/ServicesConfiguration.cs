@@ -18,12 +18,13 @@ public static class ServicesConfiguration
             ?? throw new InvalidOperationException($"{ConnectionName} connection string not found.");
 
         services.AddSingleton<AuditInterceptor>();
-        services.AddDbContext<DataBaseContext>((sp, optionsBuilder) =>
+        services.AddDbContextFactory<DataBaseContext>((sp, optionsBuilder) =>
             optionsBuilder
                 .UseNpgsql(dbConnectionString)
                 .AddInterceptors(sp.GetRequiredService<AuditInterceptor>()));
 
         services.AddScoped<IUnitOfWork, UnitOfWork.UnitOfWork>();
+        services.AddSingleton<IUnitOfWorkFactory, UnitOfWork.UnitOfWorkFactory>();
 
         return services;
     }

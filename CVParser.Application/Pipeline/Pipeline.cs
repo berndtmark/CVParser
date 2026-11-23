@@ -1,28 +1,34 @@
-
 using CVParser.Application.Pipeline.Interfaces;
 
 namespace CVParser.Application.Pipeline;
 
 public sealed class Pipeline<TContext> where TContext : IPipelineContext, new()
 {
-    private readonly IReadOnlyList<(IPipelineStage Stage, StageDelegate Invoke)> _stages;
+    private readonly IReadOnlyList<IReadOnlyList<(IPipelineStage Stage, StageDelegate Invoke)>> _groups;
 
-    internal Pipeline(IReadOnlyList<(IPipelineStage, StageDelegate)> stages) => _stages = stages;
+    internal Pipeline(IReadOnlyList<IReadOnlyList<(IPipelineStage, StageDelegate)>> groups) => _groups = groups;
 
     /// <summary>Names of all stages, in order (e.g. to populate a UI picker).</summary>
-    public IEnumerable<string> Stages => _stages.Select(s => s.Stage.Name);
+    public IEnumerable<string> Stages => _groups.SelectMany(g => g).Select(s => s.Stage.Name);
 
-    /// <summary>Creates a context from <paramref name="options"/>, runs every enabled stage, and returns it.</summary>
+    /// <summary>Creates a context from <paramref name="options"/>, runs every enabled stage group, and returns it.</summary>
     public async Task<TContext> RunAsync(IPipelineOptions options, CancellationToken ct = default)
     {
-        var context = new TContext { RunId = Guid.NewGuid(), Options = options };
-        foreach (var (stage, invoke) in _stages)
+        var context = new TContext { Options = options };
+        foreach (var group in _groups)
         {
             ct.ThrowIfCancellationRequested();
-            if (!options.IsEnabled(stage.Name))
+
+            var enabled = group.Where(s => options.IsEnabled(s.Stage.Name)).ToArray();
+            if (enabled.Length == 0)
                 continue;
-            await invoke(context, ct);
+
+            if (enabled.Length == 1)
+                await enabled[0].Invoke(context, ct);
+            else
+                await Task.WhenAll(enabled.Select(s => s.Invoke(context, ct)));
         }
+
         return context;
     }
 }

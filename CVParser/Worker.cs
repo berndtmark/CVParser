@@ -23,7 +23,9 @@ namespace CVParser
                 .Use<ProgressMiddleware>()
                 .Add<TextExtractionStage>()
                 .Add<SectionSplitStage>()
-                .Add<ContactExtractionStage>()
+                .AddParallel(p => p
+                    .Add<ContactExtractionStage>()
+                    .Add<SkillsExtractionStage>())
                 .Build();
 
             var result = await pipeline.RunAsync(new PipelineOptions { FileName = "sample.txt" }, stoppingToken);
