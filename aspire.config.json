@@ -1,5 +1,5 @@
 {
   "appHost": {
-    "path": "CVParser.AppHost/CVParser.AppHost.csproj"
+    "path": "Aspire/CVParser.AppHost/CVParser.AppHost.csproj"
   }
 }

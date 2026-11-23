@@ -8,7 +8,7 @@ namespace CVParser.Application.Middleware;
 /// <summary>
 /// Persists stage progress via <see cref="IUnitOfWorkFactory"/> so parallel stages each get
 /// their own <see cref="IUnitOfWork"/> / DbContext.
-/// Register inside <see cref="ErrorLoggingMiddleware"/> (after it in the Use chain) so stage
+/// Register inside <see cref="LoggingMiddleware"/> (after it in the Use chain) so stage
 /// exceptions are recorded as failures before being swallowed.
 /// </summary>
 public sealed class ProgressMiddleware(IUnitOfWorkFactory uowFactory) : IStageMiddleware

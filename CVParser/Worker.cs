@@ -18,7 +18,6 @@ namespace CVParser
             var pipelineBuilder = scope.ServiceProvider.GetRequiredService<IPipelineBuilder<ResumeContext>>();
 
             var pipeline = pipelineBuilder
-                .Use<ErrorLoggingMiddleware>()
                 .Use<LoggingMiddleware>()
                 .Use<ProgressMiddleware>()
                 .Add<TextExtractionStage>()

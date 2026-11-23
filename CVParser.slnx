@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/Aspire/">
-    <Project Path="CVParser.AppHost/CVParser.AppHost.csproj" Id="3e178bca-3984-4d1c-985c-5c9ca03676fe" />
-    <Project Path="CVParser.ServiceDefaults/CVParser.ServiceDefaults.csproj" />
+    <Project Path="Aspire/CVParser.AppHost/CVParser.AppHost.csproj" Id="3e178bca-3984-4d1c-985c-5c9ca03676fe" />
+    <Project Path="Aspire/CVParser.ServiceDefaults/CVParser.ServiceDefaults.csproj" />
   </Folder>
   <Project Path="CVParser.Application/CVParser.Application.csproj" />
   <Project Path="CVParser.Domain/CVParser.Domain.csproj" />

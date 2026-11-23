@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CVParser\CVParser.csproj" />
+    <ProjectReference Include="..\..\CVParser\CVParser.csproj" />
   </ItemGroup>
 
 </Project>
