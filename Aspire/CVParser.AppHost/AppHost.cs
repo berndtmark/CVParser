@@ -9,6 +9,7 @@ var db = postgres.AddDatabase("cvparser-db");
 
 builder.AddDotnetProject("cvparser", "../../CVParser/CVParser.csproj")
     .WithReference(db)
+    .WaitFor(postgres)
     .WaitFor(db);
 
 builder.Build().Run();
