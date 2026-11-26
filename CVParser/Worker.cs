@@ -20,6 +20,7 @@ namespace CVParser
             var pipeline = pipelineBuilder
                 .Use<LoggingMiddleware>()
                 .Use<ProgressMiddleware>()
+                .Use<MessagingMiddleware>()
                 .Add<TextExtractionStage>()
                 .Add<SectionSplitStage>()
                 .AddParallel(p => p

@@ -7,9 +7,15 @@ var postgres = builder.AddPostgres("postgres")
 
 var db = postgres.AddDatabase("cvparser-db");
 
+var rabbitmq = builder.AddRabbitMQ("rabbitmq")
+    .WithLifetime(ContainerLifetime.Persistent)
+    .WithManagementPlugin();
+
 builder.AddDotnetProject("cvparser", "../../CVParser/CVParser.csproj")
     .WithReference(db)
+    .WithReference(rabbitmq)
     .WaitFor(postgres)
-    .WaitFor(db);
+    .WaitFor(db)
+    .WaitFor(rabbitmq);
 
 builder.Build().Run();
