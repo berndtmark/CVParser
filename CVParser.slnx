@@ -6,5 +6,7 @@
   <Project Path="CVParser.Application/CVParser.Application.csproj" />
   <Project Path="CVParser.Domain/CVParser.Domain.csproj" />
   <Project Path="CVParser.Infrastructure.Database/CVParser.Infrastructure.Database.csproj" />
+  <Project Path="CVParser.Infrastructure.LLM/CVParser.Infrastructure.LLM.csproj" />
+  <Project Path="CVParser.Infrastructure.Messaging/CVParser.Infrastructure.Messaging.csproj" />
   <Project Path="CVParser/CVParser.csproj" />
 </Solution>

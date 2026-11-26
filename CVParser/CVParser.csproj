@@ -14,6 +14,8 @@
   <ItemGroup>
     <ProjectReference Include="..\CVParser.Application\CVParser.Application.csproj" />
     <ProjectReference Include="..\CVParser.Infrastructure.Database\CVParser.Infrastructure.Database.csproj" />
+    <ProjectReference Include="..\CVParser.Infrastructure.LLM\CVParser.Infrastructure.LLM.csproj" />
+    <ProjectReference Include="..\CVParser.Infrastructure.Messaging\CVParser.Infrastructure.Messaging.csproj" />
     <ProjectReference Include="..\Aspire\CVParser.ServiceDefaults\CVParser.ServiceDefaults.csproj" />
   </ItemGroup>
 </Project>
