@@ -12,8 +12,4 @@ builder.Services.ConfigureInfrastructureDatabaseServices(builder.Configuration);
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
-
-if (builder.Environment.IsDevelopment())
-    await host.Services.MigrateDatabaseAsync();
-
 await host.RunAsync();

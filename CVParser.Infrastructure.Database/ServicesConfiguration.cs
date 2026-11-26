@@ -14,8 +14,9 @@ public static class ServicesConfiguration
 
     public static IServiceCollection ConfigureInfrastructureDatabaseServices(this IServiceCollection services, IConfiguration configuration)
     {
-        var dbConnectionString = configuration.GetConnectionString(ConnectionName)
-            ?? throw new InvalidOperationException($"{ConnectionName} connection string not found.");
+        var dbConnectionString = configuration.GetConnectionString(ConnectionName)?.Trim() is { Length: > 0 } cs
+            ? cs
+            : throw new InvalidOperationException($"{ConnectionName} connection string not found.");
 
         services.AddSingleton<AuditInterceptor>();
         services.AddDbContextFactory<DataBaseContext>((sp, optionsBuilder) =>
@@ -25,16 +26,8 @@ public static class ServicesConfiguration
 
         services.AddScoped<IUnitOfWork, UnitOfWork.UnitOfWork>();
         services.AddSingleton<IUnitOfWorkFactory, UnitOfWork.UnitOfWorkFactory>();
+        services.AddHostedService<DatabaseMigrationHostedService>();
 
         return services;
-    }
-
-    /// <summary>Applies any pending EF migrations. Call once at startup, before the host runs.</summary>
-    public static async Task MigrateDatabaseAsync(this IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
-    {
-        using var scope = serviceProvider.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<DataBaseContext>();
-
-        await dbContext.Database.MigrateAsync(cancellationToken);
     }
 }
