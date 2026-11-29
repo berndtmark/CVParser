@@ -1,4 +1,5 @@
 using CVParser.Application.Interfaces.Messaging;
+using CVParser.Infrastructure.Messaging.Consumers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,7 +16,9 @@ public static class ServicesConfiguration
             ? cs
             : throw new InvalidOperationException($"{ConnectionName} connection string not found.");
 
-        services.AddSingleton<IMessagePublisher>(_ => new RabbitMqPublisher(connectionString));
+        services.AddSingleton(_ => new RabbitMqConnection(connectionString));
+        services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
+        services.AddHostedService<StageProgressConsumer>();
 
         return services;
     }
